@@ -39,6 +39,11 @@ public class MainActivity extends AppCompatActivity {
     private ImageView imgAnh;
     private TextView tvTrangThai;
     private String thongTinAnh = "";
+    public static class AnhState extends androidx.lifecycle.ViewModel {
+        Bitmap anh;
+        String thongTin = "";
+    }
+    private AnhState anhState;
  
     // ---------------------------------------------------------------
     // 1) Bộ xin quyền CAMERA.
@@ -77,9 +82,11 @@ public class MainActivity extends AppCompatActivity {
             new ActivityResultContracts.TakePicturePreview(),
             (Bitmap bitmap) -> {
                 if (bitmap != null) {
+                    anhState.anh = bitmap;
                     imgAnh.setImageBitmap(bitmap);
                     thongTinAnh = getString(R.string.status_photo,
                             bitmap.getWidth(), bitmap.getHeight());
+                    anhState.thongTin = thongTinAnh;
                     capNhatTrangThai();
                 } else {
                     Toast.makeText(this, R.string.photo_cancelled, Toast.LENGTH_SHORT).show();
@@ -99,6 +106,9 @@ public class MainActivity extends AppCompatActivity {
  
         imgAnh = findViewById(R.id.imgAnh);
         tvTrangThai = findViewById(R.id.tvTrangThai);
+        anhState = new androidx.lifecycle.ViewModelProvider(this).get(AnhState.class);
+        thongTinAnh = anhState.thongTin;
+        if (anhState.anh != null) imgAnh.setImageBitmap(anhState.anh);
         Button btnChupAnh = findViewById(R.id.btnChupAnh);
         Button btnThongBao = findViewById(R.id.btnThongBao);
         Button btnCaiDat = findViewById(R.id.btnCaiDat);
@@ -154,7 +164,12 @@ public class MainActivity extends AppCompatActivity {
     }
  
     private void moCamera() {
-        chupAnh.launch(null);
+        try {
+            chupAnh.launch(null);
+        } catch (android.content.ActivityNotFoundException e) {
+            Toast.makeText(this, "Thiết bị không có ứng dụng camera", Toast.LENGTH_SHORT).show();
+            Log.w(TAG, "Không thể mở camera", e);
+        }
     }
  
     /** Mở đúng trang thông tin ứng dụng của app này trong Cài đặt. */

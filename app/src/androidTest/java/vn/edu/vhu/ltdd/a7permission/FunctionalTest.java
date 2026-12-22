@@ -41,6 +41,9 @@ public class FunctionalTest {
                 scenario.moveToState(androidx.lifecycle.Lifecycle.State.CREATED);
                 scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED);
                 onView(withId(R.id.tvTrangThai)).check(matches(withText(containsString("Ảnh xem trước: 32 x 24 pixel"))));
+                scenario.recreate();
+                onView(withId(R.id.tvTrangThai)).check(matches(withText(containsString("Ảnh xem trước: 32 x 24 pixel"))));
+                scenario.onActivity(a -> assertNotNull(((android.widget.ImageView)a.findViewById(R.id.imgAnh)).getDrawable()));
                 onView(withId(R.id.btnThongBao)).perform(click());
                 instrumentation.waitForIdleSync();
                 NotificationManager manager = instrumentation.getTargetContext().getSystemService(NotificationManager.class);
