@@ -1,0 +1,13 @@
+{
+  "package": "vn.edu.vhu.ltdd.a7permission.remaining",
+  "cameraApplication": "com.android.camera2",
+  "stubbed": false,
+  "status": "Quyền CAMERA: ĐÃ CẤP&#10;Quyền THÔNG BÁO: CHƯA CẤP&#10;Ảnh xem trước: 120 x 160 pixel",
+  "previewRetainedAfterRotation": true,
+  "rotationRestored": true,
+  "notificationPermissionGrantedThroughSystemDialog": true,
+  "notificationVisibleInShade": true,
+  "tapNotificationReturnsToApp": true,
+  "permissionDenyRationaleBlockedSettingsPreviouslyObserved": true,
+  "notificationDeniedThroughSystemDialog": true
+}
